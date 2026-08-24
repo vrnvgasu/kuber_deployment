@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-server    # Имя Deployment
+  labels:
+    app: echo-server   # Лейблы Deployment
+    version: '1.0'
+spec:
+  replicas: 3             # Три пода с echo-сервером
+  selector:
+    matchLabels:
+      app: echo-server    # По этим лейблам Deployment будет связан с контейнером
+      version: '1.0'
+  template:
+    metadata:
+      labels:             # Лейблы подов. Должны совпадать со spec.selector.matchLabels!
+        app: echo-server
+        version: '1.0'
+    spec:
+      containers:                      # Описание контейнера
+        - name: echo-server              # Имя контейнера
+          image: echo-server:1.0         # Образ и версия образа
+          imagePullPolicy: IfNotPresent  # Политика скачивания образа
+          ports:
+            - containerPort: 8080          # Порт контейнера
